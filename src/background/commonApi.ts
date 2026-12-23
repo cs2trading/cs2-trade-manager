@@ -1,4 +1,4 @@
-import { BASE_URL, pkg } from "./const";
+import { BASE_URL, C5_ORDER_PAGE_SIZE, pkg } from "./const";
 import { updateRecordDate, updateRecordPage, flags, errorCb } from "./utilsNew";
 import { Pause } from "./interfaceUtils.ts";
 import { isMoreThan3Month } from "./date.ts";
@@ -312,7 +312,7 @@ export const getC5SellApi = async (
   return await new Promise(async (resolve) => {
     const params = new URLSearchParams({
       page: page.toString(),
-      limit: "70",
+      limit: String(C5_ORDER_PAGE_SIZE),
       appId: "730",
       status: status.toString(),
       type: "",
@@ -344,7 +344,7 @@ export const getC5BuyApi = async (
   return await new Promise(async (resolve) => {
     const params = new URLSearchParams({
       page: page.toString(),
-      limit: "70",
+      limit: String(C5_ORDER_PAGE_SIZE),
       appId: "730",
       status: status.toString(),
       type: "",

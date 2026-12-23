@@ -4,6 +4,7 @@ import {
   isMoreThan3Month,
   setUploadComplete,
 } from "./date.ts";
+import { C5_ORDER_PAGE_SIZE } from "./const";
 import { flags, getRecordPage } from "./utilsNew";
 import { Pause } from "./interfaceUtils";
 import {
@@ -97,7 +98,7 @@ const formatC5Data = async (
       page,
       orderType,
       "c5"+status,
-      list?.length < 70
+      list?.length < C5_ORDER_PAGE_SIZE
     );
   }
 
@@ -154,7 +155,7 @@ const formatC5Data = async (
         page,
         orderType,
         "c5"+status,
-        list?.length < 70
+        list?.length < C5_ORDER_PAGE_SIZE
       );
     }
   }
@@ -190,8 +191,8 @@ const formatC5Data = async (
 
   // 整理list数据
   if (
-    list?.length === 70 &&
-    page * 70 < Number(total) &&
+    list?.length === C5_ORDER_PAGE_SIZE &&
+    page * C5_ORDER_PAGE_SIZE < Number(total) &&
     !isMoreThan3Month(list?.[list.length - 1].orderCreateTime)
   ) {
     await new Promise((resolve) => setTimeout(resolve, intervalTimeList)); // 等待5秒
